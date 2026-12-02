@@ -251,11 +251,11 @@
         /* Hero Motion Showcase Animations */
         @keyframes hero-float {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-9px); }
         }
 
         .hero-float {
-            animation: hero-float 6s ease-in-out infinite;
+            animation: hero-float 6.5s ease-in-out infinite;
         }
 
         @keyframes badge-bob {
@@ -265,6 +265,15 @@
 
         .badge-bob {
             animation: badge-bob 4.5s ease-in-out infinite;
+        }
+
+        @keyframes badge-bob-alt {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(6px); }
+        }
+
+        .badge-bob-alt {
+            animation: badge-bob-alt 5.2s ease-in-out infinite;
         }
 
         @keyframes ken-burns-soft {
@@ -277,10 +286,54 @@
             animation: ken-burns-soft 10s ease-in-out infinite;
         }
 
+        @keyframes hero-reveal {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-stagger-1 { animation: hero-reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+        .hero-stagger-2 { animation: hero-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+        .hero-stagger-3 { animation: hero-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+        .hero-stagger-4 { animation: hero-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both; }
+        .hero-stagger-stage { animation: hero-reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
+
+        @keyframes progress-fill {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+
+        .slide-progress-bar {
+            transform-origin: left center;
+            animation: progress-fill 6.5s linear infinite;
+        }
+
+        /* Subtle 3D tilt container */
+        .tilt-stage {
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-style: preserve-3d;
+        }
+
         .motion-paused .hero-float,
         .motion-paused .badge-bob,
-        .motion-paused .ken-burns-soft {
+        .motion-paused .badge-bob-alt,
+        .motion-paused .ken-burns-soft,
+        .motion-paused .slide-progress-bar {
             animation-play-state: paused !important;
+        }
+
+        /* Floating Mini Showreel Pop-Up Pill */
+        #floatingReelPopup {
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+        }
+        #floatingReelPopup.popup-hidden {
+            opacity: 0;
+            transform: translateY(24px) scale(0.94);
+            pointer-events: none;
+        }
+        #floatingReelPopup.popup-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
         }
     
         body::before {
@@ -332,117 +385,144 @@
 
     <main class="w-full max-w-4xl flex-grow" id="main-content">
         <!-- Hero Section -->
-        <header class="mb-32 fade-up flex flex-col md:flex-row items-center justify-between gap-6 md:gap-12 xl:gap-0"
-            style="transition-delay: 0.1s">
-            <div class="flex-1 max-w-xl">
+        <header class="mb-28 md:mb-32 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            <div class="lg:col-span-7">
                 <span
-                    class="inline-block px-4 py-1.5 dynamic-bg text-[var(--text-primary)] rounded-full text-sm font-medium tracking-wider uppercase mb-8 border dynamic-border">
-                    Available for Interaction Design Roles
-                </span>
-                <h1 class="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-light tracking-tight mb-8 text-[var(--text-primary)]"
-                    style="line-height: 1.15;">
-                    Designing quiet, <br>
-                    <span class="serif italic text-[var(--accent)]">meaningful</span> digital spaces.
-                </h1>
-                <p class="text-xl md:text-2xl max-w-2xl font-light text-[var(--text-secondary)] mb-10">
-                    I’m Michelle Miyata — a designer focused on emotional UX, accessibility, and the subtle interactions that make technology feel human.
-                </p>
-                <div class="flex flex-wrap items-center gap-3.5">
-                    <a href="work.html"
-                        class="px-7 py-3.5 bg-[var(--text-primary)] text-[var(--bg-primary)] rounded-full text-sm md:text-base font-medium hover:opacity-90 transition focus:outline-none">View
-                        Selected Work</a>
-                    <button type="button" id="openReelBtn"
-                        class="group inline-flex items-center gap-2.5 px-6 py-3.5 dynamic-bg border dynamic-border text-[var(--text-primary)] rounded-full text-sm md:text-base font-medium hover:border-[var(--accent)] hover:shadow-md transition-all cursor-pointer">
-                        <span class="relative flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent)] text-white">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-40"></span>
-                            <i data-lucide="play" class="w-3 h-3 fill-current ml-0.5 relative"></i>
-                        </span>
-                        <span>Watch Motion Reel</span>
-                    </button>
-                    <a href="contact.html"
-                        class="px-6 py-3.5 bg-[var(--bg-primary)] border dynamic-border text-[var(--text-primary)] rounded-full text-sm md:text-base font-medium hover:bg-[var(--bg-secondary)] transition focus:outline-none">Get
-                        in Touch</a>
-                </div>
-            </div>
-
-            <!-- Interactive Live Motion & Video Hero Showcase -->
-            <div class="flex-1 w-full max-w-md md:ml-8 lg:ml-12 mt-12 md:mt-0 relative" id="heroShowcaseContainer">
-                <!-- Soft Ambient Glow -->
-                <div class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-[var(--accent)]/20 via-transparent to-[var(--accent)]/15 blur-2xl pointer-events-none"></div>
-
-                <!-- Floating Live Badge (Top Left) -->
-                <div class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full dynamic-bg border dynamic-border shadow-md backdrop-blur-md text-xs font-medium text-[var(--text-primary)] absolute -top-4 -left-4 z-20 badge-bob">
+                    class="hero-stagger-1 inline-flex items-center gap-2 px-4 py-1.5 dynamic-bg text-[var(--text-primary)] rounded-full text-xs md:text-sm font-medium tracking-wider uppercase mb-7 border dynamic-border shadow-sm">
                     <span class="relative flex h-2 w-2">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                     </span>
-                    <span>Interactive &amp; AR Motion</span>
+                    Available for Interaction Design Roles
+                </span>
+                <h1 class="hero-stagger-2 text-5xl sm:text-6xl lg:text-[4.25rem] font-light tracking-tight mb-7 text-[var(--text-primary)]"
+                    style="line-height: 1.1;">
+                    Designing quiet, <br>
+                    <span class="serif italic text-[var(--accent)]">meaningful</span> digital spaces.
+                </h1>
+                <p class="hero-stagger-3 text-lg md:text-xl max-w-xl font-light text-[var(--text-secondary)] mb-9 leading-relaxed">
+                    I’m Michelle Miyata — an Accessibility Digital Experience Designer crafting emotional UX, AR interactions, and inclusive products that make technology feel human.
+                </p>
+                <div class="hero-stagger-4 flex flex-wrap items-center gap-3.5">
+                    <a href="work.html"
+                        class="px-7 py-3.5 bg-[var(--text-primary)] text-[var(--bg-primary)] rounded-full text-sm md:text-base font-medium hover:opacity-90 transition shadow-sm focus:outline-none inline-flex items-center gap-2 group">
+                        <span>View Selected Work</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+                    </a>
+                    <button type="button" id="openReelBtn"
+                        class="group inline-flex items-center gap-2.5 px-6 py-3.5 dynamic-bg border dynamic-border text-[var(--text-primary)] rounded-full text-sm md:text-base font-medium hover:border-[var(--accent)] hover:shadow-md transition-all cursor-pointer">
+                        <span class="relative flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent)] text-white">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-45"></span>
+                            <i data-lucide="play" class="w-3 h-3 fill-current ml-0.5 relative"></i>
+                        </span>
+                        <span>Watch Motion Reel</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Live Motion & Video Hero Showcase -->
+            <div class="lg:col-span-5 w-full max-w-[360px] mx-auto lg:ml-auto lg:mr-0 relative hero-stagger-stage" id="heroShowcaseContainer">
+                <!-- Soft Ambient Glow -->
+                <div class="absolute -inset-6 rounded-[2.75rem] bg-gradient-to-tr from-[var(--accent)]/25 via-transparent to-[var(--accent)]/20 blur-2xl pointer-events-none"></div>
+
+                <!-- Floating Live Badge (Top Left) -->
+                <div class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full dynamic-bg border dynamic-border shadow-lg backdrop-blur-md text-xs font-medium text-[var(--text-primary)] absolute -top-4 -left-6 z-30 badge-bob">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span id="heroFloatingTag">Live AR Motion</span>
                 </div>
 
-                <!-- Main Floating Showcase Frame -->
-                <div class="hero-float relative rounded-[2rem] p-3 dynamic-bg border dynamic-border shadow-2xl backdrop-blur-md">
-                    <div class="relative w-full aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-stone-950/90 group cursor-pointer" id="heroMediaStage" role="button" tabindex="0" aria-label="Open full-screen motion reel pop-up">
+                <!-- Floating Accessibility / Craft Pill (Bottom Right) -->
+                <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full dynamic-bg border dynamic-border shadow-lg backdrop-blur-md text-[11px] font-medium text-[var(--text-secondary)] absolute -bottom-3 -right-5 z-30 badge-bob-alt">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
+                    <span>WCAG 2.1 AA · Motion Safe</span>
+                </div>
+
+                <!-- Main Floating 3D-Tilt Showcase Frame -->
+                <div class="hero-float tilt-stage relative rounded-[2.25rem] p-2.5 dynamic-bg border dynamic-border shadow-2xl backdrop-blur-md" id="heroTiltCard">
+                    <div class="relative w-full aspect-[4/5] rounded-[1.7rem] overflow-hidden bg-stone-950 group cursor-pointer" id="heroMediaStage" role="button" tabindex="0" aria-label="Open full-screen motion reel pop-up">
+
+                        <!-- Top Live Progress Bar -->
+                        <div class="absolute top-3 left-3 right-3 z-30 flex gap-1.5 pointer-events-none">
+                            <div class="h-1 flex-1 rounded-full bg-white/25 overflow-hidden"><div class="hero-prog h-full bg-white rounded-full" data-prog="0"></div></div>
+                            <div class="h-1 flex-1 rounded-full bg-white/25 overflow-hidden"><div class="hero-prog h-full bg-white rounded-full w-0" data-prog="1"></div></div>
+                            <div class="h-1 flex-1 rounded-full bg-white/25 overflow-hidden"><div class="hero-prog h-full bg-white rounded-full w-0" data-prog="2"></div></div>
+                            <div class="h-1 flex-1 rounded-full bg-white/25 overflow-hidden"><div class="hero-prog h-full bg-white rounded-full w-0" data-prog="3"></div></div>
+                        </div>
+
                         <!-- Slide 0: Puzzle Piece AR Live Video -->
-                        <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100 z-10" data-slide="0" data-title="Puzzle Piece AR" data-subtitle="TikTok Facial-Tracking Filter" data-reel="0">
+                        <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100 z-10"
+                            data-slide="0" data-title="Puzzle Piece AR" data-subtitle="Smile-Triggered TikTok AR Filter" data-tag="Live AR Motion" data-href="case_study_ar_puzzle.html" data-reel="0">
                             <video id="heroVideo0" src="puzzlepieceAR/puzzle_piece_AR.MP4" autoplay muted loop playsinline preload="auto"
                                 class="w-full h-full object-cover"></video>
                         </div>
 
                         <!-- Slide 1: UnionMoods AR Live Video -->
-                        <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none z-0" data-slide="1" data-title="UnionMoods AR" data-subtitle="Emotional AR Wayfinding" data-reel="1">
+                        <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none z-0"
+                            data-slide="1" data-title="UnionMoods AR" data-subtitle="Emotional Wayfinding · Union Station" data-tag="AR Wayfinding" data-href="case_study_unionmoods.html" data-reel="1">
                             <video id="heroVideo1" src="unionmoods_AR/tiktok_video_unionmoods%20(final).mp4" muted loop playsinline preload="metadata"
                                 class="w-full h-full object-cover"></video>
                         </div>
 
                         <!-- Slide 2: My Hospital Toolkit Animated Preview -->
-                        <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none z-0 bg-[#f4f7fb] flex items-center justify-center p-4" data-slide="2" data-title="My Hospital Toolkit" data-subtitle="Accessible Physical &amp; Digital Booklet" data-reel="0">
+                        <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none z-0 bg-[#eef3fa] flex items-center justify-center p-4"
+                            data-slide="2" data-title="My Hospital Toolkit" data-subtitle="Accessible Physical &amp; Digital Booklet" data-tag="Accessible UX" data-href="case_study_hospital_toolkit.html" data-reel="2">
                             <img src="hospital_toolkit/pages_2_3_before_during.jpg" alt="My Hospital Toolkit Preview"
                                 class="w-full h-full object-contain ken-burns-soft rounded-xl shadow-md" />
                         </div>
 
                         <!-- Slide 3: The Boxx Art Gallery Animated Preview -->
-                        <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none z-0 bg-stone-100" data-slide="3" data-title="The Boxx Art Gallery" data-subtitle="C3 Lab Co-op Web Experience" data-reel="0">
+                        <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none z-0 bg-stone-100"
+                            data-slide="3" data-title="The Boxx Art Gallery" data-subtitle="C3 Lab Co-op Web Experience" data-tag="Live Web Design" data-href="case_study_theboxx.html" data-reel="3">
                             <img src="theboxx_home1.jpg" alt="The Boxx Art Gallery Preview"
                                 class="w-full h-full object-cover object-top ken-burns-soft" />
                         </div>
 
                         <!-- Subtle Bottom Gradient for Legibility -->
-                        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none z-20"></div>
+                        <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none z-20"></div>
 
                         <!-- Center Hover Play Overlay -->
-                        <div class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20">
+                        <div class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/25">
                             <span class="px-4 py-2.5 rounded-full bg-white/95 text-stone-900 text-xs font-semibold tracking-wide uppercase shadow-xl flex items-center gap-2 transform scale-95 group-hover:scale-100 transition-transform">
-                                <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Expand Video Reel
+                                <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Watch Full Reel
                             </span>
                         </div>
 
                         <!-- Live Caption Overlay inside Frame -->
                         <div class="absolute bottom-3.5 left-4 right-4 z-20 flex items-end justify-between gap-2 text-white">
-                            <div>
-                                <p id="heroSlideTitle" class="text-sm font-semibold leading-tight text-white">Puzzle Piece AR</p>
-                                <p id="heroSlideSubtitle" class="text-[11px] text-white/80 leading-tight mt-0.5">TikTok Facial-Tracking Filter</p>
+                            <div class="min-w-0">
+                                <p id="heroSlideTitle" class="text-sm font-semibold leading-tight text-white truncate">Puzzle Piece AR</p>
+                                <p id="heroSlideSubtitle" class="text-[11px] text-white/80 leading-tight mt-0.5 truncate">Smile-Triggered TikTok AR Filter</p>
                             </div>
-                            <span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white border border-white/20">
-                                Preview
-                            </span>
+                            <a id="heroSlideLink" href="case_study_ar_puzzle.html" onclick="event.stopPropagation()"
+                                class="px-2.5 py-1 rounded-full bg-white/20 hover:bg-white/35 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white border border-white/25 transition-colors shrink-0 flex items-center gap-1">
+                                <span>View</span>
+                                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                            </a>
                         </div>
                     </div>
 
-                    <!-- Showcase Controls Bar (Accessible Pause/Play + Dots + Expand) -->
-                    <div class="flex items-center justify-between gap-2 pt-3 px-1.5">
-                        <div class="flex items-center gap-1.5" role="tablist" aria-label="Hero project previews">
-                            <button type="button" class="hero-dot h-2 w-6 rounded-full bg-[var(--text-primary)] transition-all cursor-pointer" data-index="0" aria-label="Show Puzzle Piece AR video" aria-selected="true"></button>
-                            <button type="button" class="hero-dot h-2 w-2 rounded-full bg-[var(--text-secondary)]/35 hover:bg-[var(--accent)] transition-all cursor-pointer" data-index="1" aria-label="Show UnionMoods AR video" aria-selected="false"></button>
-                            <button type="button" class="hero-dot h-2 w-2 rounded-full bg-[var(--text-secondary)]/35 hover:bg-[var(--accent)] transition-all cursor-pointer" data-index="2" aria-label="Show My Hospital Toolkit preview" aria-selected="false"></button>
-                            <button type="button" class="hero-dot h-2 w-2 rounded-full bg-[var(--text-secondary)]/35 hover:bg-[var(--accent)] transition-all cursor-pointer" data-index="3" aria-label="Show The Boxx Art Gallery preview" aria-selected="false"></button>
+                    <!-- Showcase Controls Bar (Prev/Next + Accessible Pause/Play + Expand) -->
+                    <div class="flex items-center justify-between gap-2 pt-3 px-2">
+                        <div class="flex items-center gap-1">
+                            <button type="button" id="heroPrevBtn" class="p-1.5 rounded-full border dynamic-border bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-all cursor-pointer" aria-label="Previous preview">
+                                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" id="heroNextBtn" class="p-1.5 rounded-full border dynamic-border bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-all cursor-pointer" aria-label="Next preview">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span id="heroSlideCount" class="text-[11px] font-medium text-[var(--text-secondary)] ml-1.5 tabular-nums">1 / 4</span>
                         </div>
 
                         <div class="flex items-center gap-1.5">
                             <button type="button" id="toggleHeroMotion" class="p-1.5 rounded-full border dynamic-border bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-all cursor-pointer" aria-label="Pause hero motion and video" aria-pressed="false" title="Pause / Play motion">
                                 <i data-lucide="pause" class="w-3.5 h-3.5"></i>
                             </button>
-                            <button type="button" id="expandHeroReel" class="p-1.5 rounded-full border dynamic-border bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-all cursor-pointer" aria-label="Open motion reel modal" title="Watch full video reel">
-                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                            <button type="button" id="expandHeroReel" class="px-2.5 py-1 rounded-full border dynamic-border bg-[var(--bg-primary)] text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-all cursor-pointer flex items-center gap-1" aria-label="Open motion reel modal" title="Watch full video reel">
+                                <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                                <span>Reel</span>
                             </button>
                         </div>
                     </div>
@@ -848,16 +928,46 @@
         })();
     </script>
 
+    <!-- Auto-Surfacing Floating Mini Showreel Pop-Up (Bottom-Left) -->
+    <aside id="floatingReelPopup" aria-label="Quick Motion Reel Preview"
+        class="popup-hidden fixed bottom-6 left-6 z-40 max-w-[290px] sm:max-w-[310px] rounded-2xl dynamic-bg border dynamic-border shadow-2xl backdrop-blur-xl p-2.5 flex items-center gap-3">
+        <button type="button" id="popupPlayTrigger"
+            class="relative w-14 h-16 rounded-xl overflow-hidden bg-stone-950 shrink-0 group cursor-pointer focus:outline-none"
+            aria-label="Open Motion Reel Pop-Up">
+            <video src="puzzlepieceAR/puzzle_piece_AR.MP4" autoplay muted loop playsinline
+                class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform"></video>
+            <span class="absolute inset-0 bg-black/25 flex items-center justify-center">
+                <span class="w-7 h-7 rounded-full bg-white/95 text-stone-900 flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>
+                </span>
+            </span>
+        </button>
+        <div class="min-w-0 flex-1 pr-1">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-[var(--accent)] leading-none mb-1">2026 Showreel</p>
+            <button type="button" id="popupTextTrigger" class="text-left text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors leading-snug cursor-pointer">
+                Watch AR &amp; Interactive Highlights
+            </button>
+        </div>
+        <button type="button" id="dismissReelPopup"
+            class="p-1.5 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-primary)] transition-colors cursor-pointer self-start"
+            aria-label="Dismiss showreel preview">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+    </aside>
+
     <!-- Pop-Up Motion & Video Reel Modal -->
     <div id="motionReelModal" role="dialog" aria-modal="true" aria-labelledby="reelModalTitle"
-        class="fixed inset-0 z-[80] bg-stone-950/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 md:p-8">
+        class="fixed inset-0 z-[80] bg-stone-950/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 md:p-8">
         <div id="motionReelDialog"
-            class="relative w-full max-w-4xl rounded-3xl bg-[var(--bg-primary)] border dynamic-border shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300">
+            class="relative w-full max-w-4xl rounded-3xl bg-[var(--bg-primary)] border dynamic-border shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300 max-h-[92vh] overflow-y-auto">
             <!-- Modal Header -->
             <div class="flex items-center justify-between px-6 py-4 border-b dynamic-border">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent)]"></span>
-                    <h2 id="reelModalTitle" class="text-base md:text-lg font-medium text-[var(--text-primary)]">Interactive Motion &amp; AR Reel</h2>
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-60"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--accent)]"></span>
+                    </span>
+                    <h2 id="reelModalTitle" class="text-base md:text-lg font-medium text-[var(--text-primary)]">2026 Motion &amp; Interactive Showcase</h2>
                 </div>
                 <button type="button" id="closeReelModal"
                     class="p-2 rounded-full border dynamic-border bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-all cursor-pointer"
@@ -868,32 +978,42 @@
 
             <!-- Modal Body -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 md:p-8 items-center">
-                <!-- Video Player Column -->
+                <!-- Media Stage Column -->
                 <div class="md:col-span-6 flex justify-center">
-                    <div class="w-full max-w-[300px] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-xl border dynamic-border relative">
+                    <div id="reelMediaFrame" class="w-full max-w-[310px] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-xl border dynamic-border relative flex items-center justify-center">
                         <video id="reelModalVideo" src="puzzlepieceAR/puzzle_piece_AR.MP4" controls loop playsinline
                             class="w-full h-full object-cover"></video>
+                        <img id="reelModalImg" src="" alt="" class="hidden w-full h-full object-contain p-3 bg-[#eef3fa]" />
                     </div>
                 </div>
 
                 <!-- Project Details & Clip Switcher Column -->
                 <div class="md:col-span-6 flex flex-col justify-between gap-6">
                     <div>
-                        <span class="text-xs font-semibold uppercase tracking-widest text-[var(--accent)] block mb-2">Featured Clips</span>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-[var(--accent)] block mb-3">Select Highlight (← / → keys)</span>
                         <!-- Clip Switcher Pills -->
-                        <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Choose video clip">
+                        <div class="grid grid-cols-2 gap-2 mb-6" role="tablist" aria-label="Choose showcase item">
                             <button type="button" data-clip="0"
-                                class="reel-clip-btn px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer bg-[var(--text-primary)] text-[var(--bg-primary)]">
+                                class="reel-clip-btn px-3.5 py-2.5 rounded-xl text-xs font-medium text-left transition-all cursor-pointer bg-[var(--text-primary)] text-[var(--bg-primary)]">
                                 01 · Puzzle Piece AR
                             </button>
                             <button type="button" data-clip="1"
-                                class="reel-clip-btn px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer dynamic-bg border dynamic-border text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                                class="reel-clip-btn px-3.5 py-2.5 rounded-xl text-xs font-medium text-left transition-all cursor-pointer dynamic-bg border dynamic-border text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
                                 02 · UnionMoods AR
+                            </button>
+                            <button type="button" data-clip="2"
+                                class="reel-clip-btn px-3.5 py-2.5 rounded-xl text-xs font-medium text-left transition-all cursor-pointer dynamic-bg border dynamic-border text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                                03 · Hospital Toolkit
+                            </button>
+                            <button type="button" data-clip="3"
+                                class="reel-clip-btn px-3.5 py-2.5 rounded-xl text-xs font-medium text-left transition-all cursor-pointer dynamic-bg border dynamic-border text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                                04 · The Boxx Gallery
                             </button>
                         </div>
 
+                        <span id="reelClipTag" class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider dynamic-bg border dynamic-border text-[var(--accent)] mb-3">Video · AR Filter</span>
                         <h3 id="reelClipTitle" class="text-2xl md:text-3xl font-medium text-[var(--text-primary)] mb-3">Puzzle Piece AR</h3>
-                        <p id="reelClipDesc" class="text-base text-[var(--text-secondary)] font-light leading-relaxed mb-6">
+                        <p id="reelClipDesc" class="text-base text-[var(--text-secondary)] font-light leading-relaxed">
                             A TikTok AR filter built in Effect House that uses facial tracking to reveal the missing puzzle piece when a user smiles—turning emotional design into a playful social interaction.
                         </p>
                     </div>
@@ -917,42 +1037,92 @@
     <script id="hero-motion-script">
         (function() {
             const container = document.getElementById('heroShowcaseContainer');
+            const tiltCard = document.getElementById('heroTiltCard');
             const slides = Array.from(document.querySelectorAll('.hero-slide'));
-            const dots = Array.from(document.querySelectorAll('.hero-dot'));
+            const progs = Array.from(document.querySelectorAll('.hero-prog'));
             const titleEl = document.getElementById('heroSlideTitle');
             const subtitleEl = document.getElementById('heroSlideSubtitle');
+            const tagEl = document.getElementById('heroFloatingTag');
+            const slideLinkEl = document.getElementById('heroSlideLink');
+            const slideCountEl = document.getElementById('heroSlideCount');
+            const prevBtn = document.getElementById('heroPrevBtn');
+            const nextBtn = document.getElementById('heroNextBtn');
             const toggleBtn = document.getElementById('toggleHeroMotion');
             const mediaStage = document.getElementById('heroMediaStage');
             const openReelBtn = document.getElementById('openReelBtn');
             const expandHeroReel = document.getElementById('expandHeroReel');
 
+            const floatingPopup = document.getElementById('floatingReelPopup');
+            const popupPlayTrigger = document.getElementById('popupPlayTrigger');
+            const popupTextTrigger = document.getElementById('popupTextTrigger');
+            const dismissReelPopup = document.getElementById('dismissReelPopup');
+
             const modal = document.getElementById('motionReelModal');
             const dialog = document.getElementById('motionReelDialog');
             const closeBtn = document.getElementById('closeReelModal');
             const modalVideo = document.getElementById('reelModalVideo');
+            const modalImg = document.getElementById('reelModalImg');
+            const mediaFrame = document.getElementById('reelMediaFrame');
             const clipBtns = Array.from(document.querySelectorAll('.reel-clip-btn'));
+            const clipTag = document.getElementById('reelClipTag');
             const clipTitle = document.getElementById('reelClipTitle');
             const clipDesc = document.getElementById('reelClipDesc');
             const clipLink = document.getElementById('reelCaseStudyLink');
 
             const clips = [
                 {
+                    type: 'video',
+                    tag: 'Live Video · AR Filter',
                     title: 'Puzzle Piece AR',
                     src: 'puzzlepieceAR/puzzle_piece_AR.MP4',
                     desc: 'A TikTok AR filter built in Effect House that uses facial tracking to reveal the missing puzzle piece when a user smiles—turning emotional design into a playful social interaction.',
                     href: 'case_study_ar_puzzle.html'
                 },
                 {
+                    type: 'video',
+                    tag: 'Live Video · AR Wayfinding',
                     title: 'UnionMoods AR',
                     src: 'unionmoods_AR/tiktok_video_unionmoods%20(final).mp4',
                     desc: 'An emotional AR wayfinding experience at Toronto’s Union Station designed to reduce commuter anxiety by connecting mood check-ins with calm spatial guidance.',
                     href: 'case_study_unionmoods.html'
+                },
+                {
+                    type: 'image',
+                    tag: 'Accessible UX · Physical & Digital',
+                    title: 'My Hospital Toolkit',
+                    src: 'hospital_toolkit/pages_2_3_before_during.jpg',
+                    desc: 'An 8-page accessible patient information booklet and QR-linked digital companion grounded in survey research—featuring Talk Cards and color-coded hospital wayfinding.',
+                    href: 'case_study_hospital_toolkit.html'
+                },
+                {
+                    type: 'image',
+                    tag: 'Web Experience · C3 Lab Co-op',
+                    title: 'The Boxx Art Gallery',
+                    src: 'theboxx_home1.jpg',
+                    desc: 'An immersive contemporary art gallery website designed and custom-built in HTML/CSS and WordPress during my George Brown College C3 Lab co-op placement.',
+                    href: 'case_study_theboxx.html'
                 }
             ];
 
             let activeSlide = 0;
+            let activeClip = 0;
             let isPaused = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             let cycleTimer = null;
+
+            function updateProgressBars(index) {
+                progs.forEach((bar, i) => {
+                    bar.classList.remove('slide-progress-bar');
+                    if (i < index) {
+                        bar.style.width = '100%';
+                    } else if (i === index) {
+                        bar.style.width = '100%';
+                        void bar.offsetWidth; // trigger reflow for smooth restart
+                        if (!isPaused) bar.classList.add('slide-progress-bar');
+                    } else {
+                        bar.style.width = '0%';
+                    }
+                });
+            }
 
             function showHeroSlide(index) {
                 activeSlide = (index + slides.length) % slides.length;
@@ -963,6 +1133,9 @@
                         slide.classList.add('opacity-100', 'z-10');
                         if (titleEl) titleEl.textContent = slide.dataset.title || '';
                         if (subtitleEl) subtitleEl.textContent = slide.dataset.subtitle || '';
+                        if (tagEl) tagEl.textContent = slide.dataset.tag || 'Live Preview';
+                        if (slideLinkEl && slide.dataset.href) slideLinkEl.setAttribute('href', slide.dataset.href);
+                        if (slideCountEl) slideCountEl.textContent = `${activeSlide + 1} / ${slides.length}`;
                         if (video && !isPaused) {
                             video.play().catch(() => {});
                         }
@@ -972,16 +1145,7 @@
                         if (video) video.pause();
                     }
                 });
-
-                dots.forEach((dot, i) => {
-                    const active = i === activeSlide;
-                    dot.setAttribute('aria-selected', String(active));
-                    if (active) {
-                        dot.className = 'hero-dot h-2 w-6 rounded-full bg-[var(--text-primary)] transition-all cursor-pointer';
-                    } else {
-                        dot.className = 'hero-dot h-2 w-2 rounded-full bg-[var(--text-secondary)]/35 hover:bg-[var(--accent)] transition-all cursor-pointer';
-                    }
-                });
+                updateProgressBars(activeSlide);
             }
 
             function startCycle() {
@@ -1006,18 +1170,28 @@
                     toggleBtn.innerHTML = `<i data-lucide="${paused ? 'play' : 'pause'}" class="w-3.5 h-3.5"></i>`;
                     if (window.lucide) lucide.createIcons();
                 }
-                if (paused) clearInterval(cycleTimer);
-                else startCycle();
+                if (paused) {
+                    clearInterval(cycleTimer);
+                } else {
+                    updateProgressBars(activeSlide);
+                    startCycle();
+                }
             }
 
-            dots.forEach(dot => {
-                dot.addEventListener('click', (e) => {
+            if (prevBtn) {
+                prevBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    showHeroSlide(Number(dot.dataset.index));
+                    showHeroSlide(activeSlide - 1);
                     startCycle();
                 });
-            });
-
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    showHeroSlide(activeSlide + 1);
+                    startCycle();
+                });
+            }
             if (toggleBtn) {
                 toggleBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -1025,30 +1199,88 @@
                 });
             }
 
+            // Subtle 3D Mouse-Tilt Parallax on Hero Showcase
+            if (tiltCard && window.matchMedia('(pointer: fine)').matches) {
+                tiltCard.addEventListener('mousemove', (e) => {
+                    if (isPaused) return;
+                    const rect = tiltCard.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    tiltCard.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+                });
+                tiltCard.addEventListener('mouseleave', () => {
+                    tiltCard.style.transform = '';
+                });
+            }
+
+            // Auto-Surfacing Floating Mini Showreel Pop-Up
+            let popupDismissed = false;
+            function hideFloatingPopup() {
+                if (floatingPopup) {
+                    floatingPopup.classList.remove('popup-visible');
+                    floatingPopup.classList.add('popup-hidden');
+                }
+            }
+            if (floatingPopup && !isPaused) {
+                setTimeout(() => {
+                    if (!popupDismissed && modal && !modal.classList.contains('opacity-100')) {
+                        floatingPopup.classList.remove('popup-hidden');
+                        floatingPopup.classList.add('popup-visible');
+                    }
+                }, 1600);
+            }
+            if (dismissReelPopup) {
+                dismissReelPopup.addEventListener('click', () => {
+                    popupDismissed = true;
+                    hideFloatingPopup();
+                });
+            }
+            if (popupPlayTrigger) popupPlayTrigger.addEventListener('click', () => openReel(0));
+            if (popupTextTrigger) popupTextTrigger.addEventListener('click', () => openReel(0));
+
             // Modal Functions
             function selectClip(clipIdx) {
-                const clip = clips[clipIdx] || clips[0];
+                activeClip = (clipIdx + clips.length) % clips.length;
+                const clip = clips[activeClip];
                 clipBtns.forEach((btn, i) => {
-                    const active = i === clipIdx;
+                    const active = i === activeClip;
                     btn.className = active
-                        ? 'reel-clip-btn px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer bg-[var(--text-primary)] text-[var(--bg-primary)]'
-                        : 'reel-clip-btn px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer dynamic-bg border dynamic-border text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
+                        ? 'reel-clip-btn px-3.5 py-2.5 rounded-xl text-xs font-medium text-left transition-all cursor-pointer bg-[var(--text-primary)] text-[var(--bg-primary)]'
+                        : 'reel-clip-btn px-3.5 py-2.5 rounded-xl text-xs font-medium text-left transition-all cursor-pointer dynamic-bg border dynamic-border text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
                 });
+                if (clipTag) clipTag.textContent = clip.tag;
                 if (clipTitle) clipTitle.textContent = clip.title;
                 if (clipDesc) clipDesc.textContent = clip.desc;
                 if (clipLink) clipLink.setAttribute('href', clip.href);
-                if (modalVideo) {
-                    if (!modalVideo.getAttribute('src') || !modalVideo.getAttribute('src').includes(clip.src)) {
-                        modalVideo.src = clip.src;
+
+                if (clip.type === 'video') {
+                    if (mediaFrame) mediaFrame.className = 'w-full max-w-[300px] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-xl border dynamic-border relative flex items-center justify-center';
+                    if (modalImg) modalImg.classList.add('hidden');
+                    if (modalVideo) {
+                        modalVideo.classList.remove('hidden');
+                        if (!modalVideo.getAttribute('src') || !modalVideo.getAttribute('src').includes(clip.src)) {
+                            modalVideo.src = clip.src;
+                        }
+                        modalVideo.currentTime = 0;
+                        modalVideo.play().catch(() => {});
                     }
-                    modalVideo.currentTime = 0;
-                    modalVideo.play().catch(() => {});
+                } else {
+                    if (mediaFrame) mediaFrame.className = 'w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#eef3fa] shadow-xl border dynamic-border relative flex items-center justify-center';
+                    if (modalVideo) {
+                        modalVideo.pause();
+                        modalVideo.classList.add('hidden');
+                    }
+                    if (modalImg) {
+                        modalImg.src = clip.src;
+                        modalImg.alt = clip.title;
+                        modalImg.classList.remove('hidden');
+                    }
                 }
             }
 
             function openReel(clipIdx) {
                 if (!modal) return;
-                // Pause background hero videos while modal is open
+                hideFloatingPopup();
                 slides.forEach(s => { const v = s.querySelector('video'); if (v) v.pause(); });
                 clearInterval(cycleTimer);
 
@@ -1109,8 +1341,10 @@
                 });
             }
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && modal && modal.classList.contains('opacity-100')) {
-                    closeReel();
+                if (modal && modal.classList.contains('opacity-100')) {
+                    if (e.key === 'Escape') closeReel();
+                    if (e.key === 'ArrowRight') selectClip(activeClip + 1);
+                    if (e.key === 'ArrowLeft') selectClip(activeClip - 1);
                 }
             });
 
